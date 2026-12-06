@@ -101,7 +101,8 @@
 
 ## 六、主要版本历史
 
-- **v1.0.8**：首次公开发布版本；整理并稳定 Web Notification 原生通知桥接与后台焦点状态上报。
+- **v1.0.9**：安全加固（禁用明文 HTTP 与混合内容、关闭 `allowBackup` 防止 Cookie 备份泄露、仅对 Antigravity 官方域名开放 Deep Link 与 WebView 权限请求）。
+- **v1.0.8**：整理并稳定 Web Notification 原生通知桥接与后台焦点状态上报。
 - **v1.0.7**：修复后台 `document.hasFocus()` 状态上报，确保网页端在应用切后台时能正确触发任务完成通知。
 - **v1.0.6**：新增 `WebNotificationHelper` 桥接网页通知至 Android 系统通知；优化暂停保活与空闲休眠时后台 WebView 的优雅暂停流程。
 - **v1.0.5**：适配 Android 自适应图标、Android 13+ 单色主题图标与状态栏通知小图标。

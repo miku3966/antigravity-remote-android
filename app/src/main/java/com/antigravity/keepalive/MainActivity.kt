@@ -175,10 +175,18 @@ class MainActivity : AppCompatActivity() {
     private fun resolveIntentUrl(intent: Intent?): String? {
         val data = intent?.data ?: return null
         val scheme = data.scheme?.lowercase() ?: return null
-        if (scheme == "http" || scheme == "https") {
+        val host = data.host?.lowercase() ?: return null
+        if (scheme == "https" && isTrustedAntigravityHost(host)) {
             return data.toString()
         }
         return null
+    }
+
+    private fun isTrustedAntigravityHost(host: String): Boolean {
+        return host == "antigravity.google.com" ||
+            host == "antigravity.google" ||
+            host.endsWith(".antigravity.google.com") ||
+            host == "antigravity.static.usercontent.goog"
     }
 
     /** Creates a configured [KeepAliveWebView] and mounts it inside [rootContainer]. */
@@ -285,7 +293,16 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPermissionRequest(request: PermissionRequest?) {
-                request?.grant(request.resources)
+                val req = request ?: return
+                val origin = req.origin
+                val scheme = origin?.scheme?.lowercase()
+                val host = origin?.host?.lowercase()
+                if (scheme == "https" && host != null && isTrustedAntigravityHost(host)) {
+                    req.grant(req.resources)
+                } else {
+                    Log.w(TAG, "Denied WebView permission request from untrusted origin: $origin")
+                    req.deny()
+                }
             }
 
             override fun onShowFileChooser(
